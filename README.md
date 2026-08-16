@@ -8,7 +8,7 @@ A personal pyRevit extension with productivity tools for Revit.
 
 **Issue Manager** — Issue and archive drawings: exports issued sheets as PDFs into a dated folder, optionally exports matching DWGs, maintains a running issue register CSV, shows a sheets-vs-issues matrix, and creates a Drawing Issue Register schedule in Revit. Follows Revit's Dark/Light theme (Revit 2024+).
 
-**Sun Eye Views** — Generates sun-eye perspective views for solar analysis.
+**View Manager** — A bulk, themed grid for views: filter, rename, apply a view template, bulk-set scale/detail/discipline (warned where a template governs the value), find & replace, jump to a view, flag views not on any sheet, and delete. *Templates…* opens a power-editor — edit template name/scale, toggle which parameters each template controls and which categories it shows, delete unused templates, and **export/import templates to JSON** for office-standard reuse across projects (name-resolved, with a mapping report). Complements Revit's Project Browser rather than replacing it — it owns the bulk + cleanup workflow. Follows Revit's Dark/Light theme (Revit 2024+).
 
 **Sync Sprint** — A rhythm game that auto-launches when you hit Synchronize with Central, turning dead sync time into shortcut practice. Targets stream toward a hit line; type the shortcut alias before it crosses. Scoring weights toward your historically-missed shortcuts. See [SyncSprint-README.md](SyncSprint-README.md) for full details.
 

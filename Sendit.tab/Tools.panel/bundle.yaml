@@ -1,0 +1,12 @@
+# Panel layout — controls button order on the ribbon.
+# Names are the *.pushbutton folder names without the suffix.
+# Any button omitted here is hidden; "---" inserts a separator.
+# Reorder by editing this list, then Reload.
+layout:
+  - Sheet Manager
+  - View Manager
+  - Issue Manager
+  - "---"
+  - Sync Sprint
+  - "---"
+  - Reload

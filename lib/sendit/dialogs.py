@@ -14,10 +14,11 @@ False) when cancelled.
 
 from System.Windows import (Window, WindowStartupLocation, SizeToContent,
                             ResizeMode, Thickness, TextWrapping,
-                            HorizontalAlignment)
+                            HorizontalAlignment, Visibility)
 from System.Windows.Controls import (StackPanel, DockPanel, Dock, TextBlock,
                                      TextBox, CheckBox, RadioButton, Button,
-                                     ListBox, Orientation)
+                                     ListBox, Orientation, ScrollViewer,
+                                     ScrollBarVisibility)
 from System.Windows.Media import SolidColorBrush, Color
 
 from sendit import theme
@@ -267,6 +268,96 @@ def pick_item(title, items, owner=None, message=None, allow_filter=True):
         filter_box.Focus()
     if w.ShowDialog():
         return result["value"]
+    return None
+
+
+def pick_checks(title, items, checked=None, owner=None, message=None,
+                allow_filter=True):
+    """Themed multi-select checklist over a long list of labels.
+
+    Args:
+        items: list of label strings
+        checked: iterable of labels that start ticked
+
+    Returns:
+        list of ticked labels (order follows `items`), or None if cancelled.
+    """
+    checked = set(checked or [])
+    w = _make_window(title, owner, width=460)
+    root = DockPanel()
+    root.Margin = Thickness(16)
+
+    boxes = {}  # label -> CheckBox
+
+    def on_ok(sender, args):
+        w.DialogResult = True
+        w.Close()
+
+    buttons = _button_row(w, "OK", "Cancel", on_ok)
+    DockPanel.SetDock(buttons, Dock.Bottom)
+    root.Children.Add(buttons)
+
+    # all / none helpers
+    bar = StackPanel()
+    bar.Orientation = Orientation.Horizontal
+    bar.Margin = Thickness(0, 0, 0, 6)
+    DockPanel.SetDock(bar, Dock.Bottom)
+
+    def set_all(state):
+        for cb in boxes.values():
+            if cb.Visibility == Visibility.Visible:
+                cb.IsChecked = state
+
+    btn_all = Button()
+    btn_all.Content = "All"
+    btn_all.MinWidth = 56
+    btn_all.Margin = Thickness(0, 0, 6, 0)
+    btn_all.Click += lambda s, a: set_all(True)
+    btn_none = Button()
+    btn_none.Content = "None"
+    btn_none.MinWidth = 56
+    btn_none.Click += lambda s, a: set_all(False)
+    bar.Children.Add(btn_all)
+    bar.Children.Add(btn_none)
+    root.Children.Add(bar)
+
+    if message:
+        msg = _muted_text(w, message)
+        DockPanel.SetDock(msg, Dock.Top)
+        root.Children.Add(msg)
+
+    panel = StackPanel()
+    for label in items:
+        cb = CheckBox()
+        cb.Content = label
+        cb.IsChecked = label in checked
+        cb.Margin = Thickness(0, 3, 0, 3)
+        panel.Children.Add(cb)
+        boxes[label] = cb
+
+    if allow_filter:
+        filter_box = TextBox()
+        filter_box.Margin = Thickness(0, 0, 0, 8)
+
+        def on_filter(sender, args):
+            q = (filter_box.Text or "").lower()
+            for label, cb in boxes.items():
+                cb.Visibility = (Visibility.Visible if (not q or q in label.lower())
+                                 else Visibility.Collapsed)
+
+        filter_box.TextChanged += on_filter
+        DockPanel.SetDock(filter_box, Dock.Top)
+        root.Children.Add(filter_box)
+
+    scroll = ScrollViewer()
+    scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+    scroll.MaxHeight = 380
+    scroll.Content = panel
+    root.Children.Add(scroll)
+
+    w.Content = root
+    if w.ShowDialog():
+        return [label for label in items if boxes[label].IsChecked]
     return None
 
 
