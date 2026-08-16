@@ -3,7 +3,7 @@
     "type": "extension",
     "rocket_mode_compatible": "True",
     "name": "Sendit",
-    "description": "Drawing-production tools for Revit: Sheet Manager, Issue Manager, Sun Eye Views, and Sync Sprint. Themed to match Revit's dark/light UI (Revit 2024+).",
+    "description": "Drawing-production tools for Revit: Sheet Manager, View Manager, Issue Manager, and Sync Sprint. Themed to match Revit's dark/light UI (Revit 2024+).",
     "author": "lewismconte",
     "author_profile": "https://github.com/lewismconte",
     "url": "https://github.com/lewismconte/sendit",
